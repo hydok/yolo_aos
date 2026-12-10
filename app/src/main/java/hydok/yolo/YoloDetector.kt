@@ -109,11 +109,13 @@ class YoloDetector(context: Context, private val task: YoloTask) : AutoCloseable
     }
 
     fun run(image: ImageProxy): YoloResult {
+        val start = System.nanoTime()
         letterbox(image)
         interpreter.runForMultipleInputsOutputs(
             arrayOf(input),
             outputs.withIndex().associate { (i, buffer) -> i to buffer.rewind() }
         )
+        Log.d(TAG, "frame ${image.width}x${image.height} inference ${(System.nanoTime() - start) / 1_000_000}ms")
         return when (task) {
             YoloTask.DETECT -> YoloResult.Detections(boxes(0, labels.size).map { it.detection })
             YoloTask.SEGMENT -> segments()
@@ -294,7 +296,7 @@ class YoloDetector(context: Context, private val task: YoloTask) : AutoCloseable
 
     private companion object {
         const val TAG = "YoloDetector"
-        const val CONFIDENCE_THRESHOLD = 0.4f
+        const val CONFIDENCE_THRESHOLD = 0.25f
         const val IOU_THRESHOLD = 0.5f
         const val KEYPOINT_THRESHOLD = 0.5f
         const val EDGE = 4
