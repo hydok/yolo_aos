@@ -32,6 +32,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
     androidResources {
         // MediaPipe memory-maps models from assets, so they must stay uncompressed.
