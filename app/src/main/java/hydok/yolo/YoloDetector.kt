@@ -51,6 +51,7 @@ class YoloDetector(context: Context, private val task: YoloTask) : AutoCloseable
     private val paint = Paint(Paint.FILTER_BITMAP_FLAG)
     private val pixels: IntArray
     private val input: ByteBuffer
+    private var frameCount = 0
     private val inputFloats: FloatBuffer
     private val outputShapes: List<IntArray>
     private val outputs: List<ByteBuffer>
@@ -109,13 +110,16 @@ class YoloDetector(context: Context, private val task: YoloTask) : AutoCloseable
     }
 
     fun run(image: ImageProxy): YoloResult {
-        val start = System.nanoTime()
         letterbox(image)
+        val start = System.nanoTime()
         interpreter.runForMultipleInputsOutputs(
             arrayOf(input),
             outputs.withIndex().associate { (i, buffer) -> i to buffer.rewind() }
         )
-        Log.d(TAG, "frame ${image.width}x${image.height} inference ${(System.nanoTime() - start) / 1_000_000}ms")
+        // Sampled, debug-only timing: logging every frame on the analysis path adds noise and allocations.
+        if (BuildConfig.DEBUG && frameCount++ % LOG_EVERY_FRAMES == 0) {
+            Log.d(TAG, "inference ${(System.nanoTime() - start) / 1_000_000}ms")
+        }
         return when (task) {
             YoloTask.DETECT -> YoloResult.Detections(boxes(0, labels.size).map { it.detection })
             YoloTask.SEGMENT -> segments()
@@ -298,6 +302,7 @@ class YoloDetector(context: Context, private val task: YoloTask) : AutoCloseable
         const val TAG = "YoloDetector"
         const val CONFIDENCE_THRESHOLD = 0.25f
         const val IOU_THRESHOLD = 0.5f
+        const val LOG_EVERY_FRAMES = 30
         const val KEYPOINT_THRESHOLD = 0.5f
         const val EDGE = 4
 
