@@ -217,3 +217,4 @@ python3.12 -m venv venv
 - **APK 크기**: 디버그 APK는 약 179MB입니다. 4가지 CPU 아키텍처용 네이티브 라이브러리와 압축하지 않은 모델(YOLO 54MB + MediaPipe 28MB)이 들어 있기 때문입니다. 플레이스토어(AAB) 배포 시 사용자는 자기 폰에 맞는 아키텍처만 받으므로 훨씬 작아집니다.
 - **표시 언어**: 분류, 표정, 제스처 결과는 모델이 주는 영어 이름 그대로 표시됩니다.
 - **라이선스**: YOLO26 모델은 Ultralytics의 AGPL-3.0 라이선스를 따르므로, YOLO를 포함해 배포할 때는 AGPL 조건 확인이 필요합니다. MediaPipe 라이브러리는 Apache-2.0이며, 각 모델의 라이선스는 MediaPipe 문서의 모델 카드에서 확인하세요. 자세한 내용은 [LICENSES.md](LICENSES.md)를 참고하세요.
+- **PR 리뷰**: PR을 열면 GitHub Actions가 위험도 점수를 매기고 `risk:low/medium/high` 라벨을 붙입니다. 리뷰 기준은 [REVIEW.md](REVIEW.md)에 있습니다.
