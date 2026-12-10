@@ -1,0 +1,6 @@
+# 고위험 경로는 아래 리뷰어의 승인이 필요하다 (브랜치 보호에서 "Require review from Code Owners"를 켜야 강제됨).
+/app/src/main/assets/        @hydok
+/app/src/main/AndroidManifest.xml @hydok
+/gradle/libs.versions.toml   @hydok
+/.github/                    @hydok
+/REVIEW.md                   @hydok
